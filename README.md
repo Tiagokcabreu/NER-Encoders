@@ -1,0 +1,49 @@
+# BERTomelo NER dataset processing
+
+This first implementation loads and validates LeNER-BR, then aligns its BIO labels
+to the subword tokens produced by BERTomelo's tokenizer.
+
+## Setup
+
+Use Python 3.9 because this environment's current Python 3.14 is not supported
+by the pinned processing dependencies.
+
+```powershell
+py -3.9 -m pip install -r requirements.txt
+```
+
+## Run the processing pipeline
+
+```powershell
+py -3.9 -m scripts.process_lener `
+  --output-dir data/lener_br_processed `
+  --max-length 1024
+```
+
+The script:
+
+1. Loads `peluz/lener_br` using its legacy dataset script.
+2. Removes the empty example emitted by the script's final-record handling.
+3. Validates the train, validation, and test splits.
+4. Reports dataset counts and sequence lengths.
+5. Loads `unb-labia/BERTomelo-ModernBERT-Large-v1`'s fast tokenizer.
+6. Truncates to 1,024 tokens and aligns labels to the first subtoken.
+7. Saves `input_ids`, `attention_mask`, and `labels`.
+
+The resulting `labels` use `-100` for special tokens and continuation subtokens,
+so the later training loss ignores them.
+
+## Tests
+
+```powershell
+py -3.9 -m pytest -q
+```
+
+## Model construction check
+
+```powershell
+py -3.9 -m scripts.check_model
+```
+
+This loads BERTomelo as `ModernBertForTokenClassification`, attaches the 13
+LeNER-BR labels, and runs one forward pass with a processed Portuguese example.
