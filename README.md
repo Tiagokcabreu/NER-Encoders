@@ -47,3 +47,21 @@ py -3.9 -m scripts.check_model
 
 This loads BERTomelo as `ModernBertForTokenClassification`, attaches the 13
 LeNER-BR labels, and runs one forward pass with a processed Portuguese example.
+
+## Training smoke test
+
+```powershell
+py -3.9 -m scripts.train_lener `
+  --dataset-dir data/lener_br_processed `
+  --output-dir outputs/lener_smoke `
+  --max-steps 1 `
+  --max-train-samples 2 `
+  --max-eval-samples 2 `
+  --per-device-train-batch-size 1 `
+  --per-device-eval-batch-size 1 `
+  --gradient-accumulation-steps 1
+```
+
+The smoke test performs one training step and one validation pass. The full
+pipeline uses validation entity-level F1 for checkpoint selection and restores
+the best checkpoint after training.
