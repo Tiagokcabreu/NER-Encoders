@@ -54,6 +54,12 @@ Open [bertomelo_lener_finetuning.ipynb](notebooks/bertomelo_lener_finetuning.ipy
 in Google Colab. It is self-contained and includes a one-step smoke test,
 full LeNER-BR training, validation, test evaluation, and model saving.
 
+For a reusable notebook that can be adapted to another model or word-level NER
+dataset, open [generic_ner_finetuning.ipynb](notebooks/generic_ner_finetuning.ipynb).
+Edit the configuration cell to choose the dataset source, split names, token and
+label columns, label names, model checkpoint, sequence length, and training
+parameters.
+
 ## Training smoke test
 
 ```powershell
