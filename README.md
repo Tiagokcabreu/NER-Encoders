@@ -48,6 +48,12 @@ py -3.9 -m scripts.check_model
 This loads BERTomelo as `ModernBertForTokenClassification`, attaches the 13
 LeNER-BR labels, and runs one forward pass with a processed Portuguese example.
 
+## Google Colab notebook
+
+Open [bertomelo_lener_finetuning.ipynb](notebooks/bertomelo_lener_finetuning.ipynb)
+in Google Colab. It is self-contained and includes a one-step smoke test,
+full LeNER-BR training, validation, test evaluation, and model saving.
+
 ## Training smoke test
 
 ```powershell
